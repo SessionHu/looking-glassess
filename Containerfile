@@ -11,7 +11,7 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 ENV RELEASE=1
 COPY . .
-RUN make -j$(nproc) package
+RUN make -j$(nproc)
 
 FROM scratch AS exporter
 COPY --from=builder /src/lgs.tar.zst /
