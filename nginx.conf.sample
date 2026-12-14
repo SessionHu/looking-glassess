@@ -16,7 +16,7 @@ server {
 		add_header Cache-Control "public, max-age=3600, no-transform";
 	}
 	location /instances.json {
-		alias /path/to/json/parent/;
+		alias /path/to/your.json;
 		add_header Cache-Control "public, max-age=3600, no-transform";
 	}
 	location = /cgi-bin/lgmain {

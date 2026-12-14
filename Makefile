@@ -42,7 +42,7 @@ clean:
 	rm -rf ${BUILD} ${CGIBIN}
 
 setsuid:
-	chown bird ${DIST}/cgi-bin/lgmain
-	chmod +s ${DIST}/cgi-bin/lgmain
+	chgrp bird ${CGIBIN}/lgmain
+	chmod g+s ${CGIBIN}/lgmain
 
 .PHONY: all clean setsuid
