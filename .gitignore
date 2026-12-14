@@ -1,5 +1,7 @@
-dist
+public/cgi-bin
 build
 *.o
 *.swp
-lgs.tar.zst
+*.json
+*.conf
+*.tar.zst

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LookingGlassess</title>
+  <link rel="stylesheet" href="/index.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Looking Glassess 🌿</h1>
+    </header>
+    <div class="panel">
+      <div class="input-group">
+        <label for="instance">Instance</label>
+        <select id="instance">
+          <option value="---">---</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <select id="action">
+          <option value="ping">Ping</option>
+          <option value="trace">Traceroute</option>
+          <option value="kroute">Kernel Route</option>
+          <option value="broute">BIRD Route</option>
+          <option value="proto">BIRD Protocols</option>
+          <option value="topology">BIRD OSPF Topology</option>
+          <option value="dig">DiG</option>
+        </select>
+        <input type="text" id="target" placeholder="Target" enterkeyhint="enter">
+        <select id="ipv">
+          <option value="">Auto (IPv4/6)</option>
+          <option value="4">IPv4</option>
+          <option value="6">IPv6</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <select id="proto">
+          <option value="">Default (UDP)</option>
+          <option value="icmp">ICMP</option>
+        </select>
+        <label for="all-info">All <input type="checkbox" id="all-info"></label>
+        <button id="run-btn">Run</button>
+      </div>
+    </div>
+    <pre id="output">Something will happen...</pre>
+    <footer>(C) 2026 <a href="https://github.com/SessionHu/looking-glassess">Looking Glassess</a></footer>
+  </main>
+  <script src="/index.js"></script>
+</body>
+</html>

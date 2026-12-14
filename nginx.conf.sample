@@ -1,0 +1,28 @@
+server {
+	listen 80;
+	listen [::]:80;
+	listen 443 ssl;
+	listen [::]:443 ssl;
+	listen 443 quic;
+	listen [::]:443 quic;
+	ssl_certificate /path/to/crt;
+	ssl_certificate_key /path/to/key;
+	root /pat/to/public/public/;
+	index index.html;
+	server_name lg.example.org;
+	more_set_headers 'Alt-Svc: h3=":443"; ma=86400';
+	location / {
+		try_files $uri $uri/ =404;
+		add_header Cache-Control "public, max-age=3600, no-transform";
+	}
+	location /instances.json {
+		alias /path/to/json/parent/;
+		add_header Cache-Control "public, max-age=3600, no-transform";
+	}
+	location = /cgi-bin/lgmain {
+		fastcgi_pass unix:/run/fcgiwrap.socket;
+		include fastcgi_params;
+		add_header Cache-Control "max-age=0, no-transform";
+		add_header Access-Control-Allow-Origin "*";
+	}
+}
