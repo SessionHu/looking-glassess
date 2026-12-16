@@ -4,14 +4,9 @@
   const proto = document.getElementById('proto');
   const action = document.getElementById('action');
   const allInfo = document.getElementById('all-info');
-  const onactionchang = () => {
-    const v = action.value;
-    ipv.style.display = (v === 'broute' || v === 'proto' || v === 'topology' || v === 'dig') ? 'none' : '';
-    proto.style.display = v === 'trace' ? '' : 'none';
-    allInfo.parentElement.style.display = (v === 'broute' || v === 'proto') ? '' : 'none'
-  };
-  onactionchang();
-  action.addEventListener('change', onactionchang);
+  const runbtn = document.getElementById('run-btn');
+  const output = document.getElementById('output');
+  const target = document.getElementById('target');
   const instance = document.getElementById('instance');
   const instanceList = await (await fetch('/instances.json')).json()
   if (Array.isArray(instanceList) &&  instanceList.length > 0) instance.innerHTML = '';
@@ -21,9 +16,23 @@
     el.textContent = `${e.name} (${e.href})`;
     instance.appendChild(el);
   }
-  const runbtn = document.getElementById('run-btn');
-  const output = document.getElementById('output');
-  const target = document.getElementById('target');
+  const urlparams = new URLSearchParams(window.location.search);
+  const setSelectValue = (select, value) => { if (value && [...select.options].some(option => option.value === value)) select.value = value; };
+  setSelectValue(instance, urlparams.get('instance'));
+  setSelectValue(action, urlparams.get('action'));
+  setSelectValue(ipv, urlparams.get('ipv'));
+  setSelectValue(proto, urlparams.get('proto'));
+  target.value = urlparams.get('target');
+  const paramall = urlparams.get('all');
+  if (paramall === 'true' || Number(paramall) > 0) allInfo.checked = true;
+  const onactionchang = () => {
+    const v = action.value;
+    ipv.style.display = (v === 'broute' || v === 'proto' || v === 'topology' || v === 'dig') ? 'none' : '';
+    proto.style.display = v === 'trace' ? '' : 'none';
+    allInfo.parentElement.style.display = (v === 'broute' || v === 'proto') ? '' : 'none'
+  };
+  onactionchang();
+  action.addEventListener('change', onactionchang);
   const onbtnclk = async () => {
     const params = {
       action: action.value,
